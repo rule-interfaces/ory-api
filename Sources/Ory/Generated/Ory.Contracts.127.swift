@@ -1,17 +1,21 @@
-import Ory_Contracts_2
+public import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.SelfService.Methods.Saml.Metadata {
-    public struct Item: Sendable {
+extension Ory.Path.SelfService.Verification {
+    public struct Flows: Sendable {
         package let contract: OryContracts.API
-        package let provider: String
     }
 }
 
-extension Ory.Path.SelfService.Methods.Saml.Metadata {
-    public func callAsFunction(_ provider: String) -> Ory.Path.SelfService.Methods.Saml.Metadata.Item { .init(contract: contract, provider: provider) }
+extension Ory.Path.SelfService.Verification {
+    public var flows: Ory.Path.SelfService.Verification.Flows { .init(contract: contract) }
 }
 
-extension Ory.Path.SelfService.Methods.Saml.Metadata.Item {
-    public func get() async throws(Ory.Failure) -> String { try await self.contract.selfService.methods.saml.metadata.get(provider: self.provider) }
+extension Ory.Path.SelfService.Verification.Flows {
+    public func get(
+        _ query: OryContracts2.SelfService.Verification.Flows.Request.GetQuery,
+        _ headers: OryContracts2.SelfService.Verification.Flows.Request.GetHeaders
+    ) async throws(Ory.Failure) -> Ory.VerificationFlow {
+        try await self.contract.selfService.verification.flows.get(query, headers)
+    }
 }

@@ -1,18 +1,18 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.SelfService {
-    public struct Logout: Sendable {
+extension Ory.Path.SelfService.Recovery {
+    public struct Browser: Sendable {
         package let contract: OryContracts.API
     }
 }
 
-extension Ory.Path.SelfService {
-    public var logout: Ory.Path.SelfService.Logout { .init(contract: contract) }
+extension Ory.Path.SelfService.Recovery {
+    public var browser: Ory.Path.SelfService.Recovery.Browser { .init(contract: contract) }
 }
 
-extension Ory.Path.SelfService.Logout {
-    public func get(_ query: OryContracts2.SelfService.Logout.Request.GetQuery, _ headers: OryContracts2.SelfService.Logout.Request.GetHeaders) async throws(Ory.Failure) {
-        try await self.contract.selfService.logout.get(query, headers)
+extension Ory.Path.SelfService.Recovery.Browser {
+    public func get(returnTo: String? = nil, skipSettings: String? = nil) async throws(Ory.Failure) -> Ory.RecoveryFlow {
+        try await self.contract.selfService.recovery.browser.get(OryContracts2.SelfService.Recovery.Browser.Request.GetQuery(returnTo: returnTo, skipSettings: skipSettings))
     }
 }

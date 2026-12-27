@@ -1,18 +1,16 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.SelfService.Login {
-    public struct Test: Sendable {
+extension Ory.Path.SelfService.Recovery {
+    public struct Api: Sendable {
         package let contract: OryContracts.API
     }
 }
 
-extension Ory.Path.SelfService.Login {
-    public var test: Ory.Path.SelfService.Login.Test { .init(contract: contract) }
+extension Ory.Path.SelfService.Recovery {
+    public var api: Ory.Path.SelfService.Recovery.Api { .init(contract: contract) }
 }
 
-extension Ory.Path.SelfService.Login.Test {
-    public func delete(_ query: OryContracts2.SelfService.Login.Test.Request.DeleteQuery, _ headers: OryContracts2.SelfService.Login.Test.Request.DeleteHeaders) async throws(Ory.Failure) {
-        try await self.contract.selfService.login.test.delete(query, headers)
-    }
+extension Ory.Path.SelfService.Recovery.Api {
+    public func get() async throws(Ory.Failure) -> Ory.RecoveryFlow { try await self.contract.selfService.recovery.api.get() }
 }

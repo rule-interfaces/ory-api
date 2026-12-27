@@ -1,31 +1,20 @@
-public import HTTP
-public import HTTP_Router_Reply
-public import Ory_Contracts_2
+import Ory_Contracts_3
 public import Ory_Types
 
 extension Ory.Path {
-    public struct Sessions: Sendable {
+    public struct Workspaces: Sendable {
         package let contract: OryContracts.API
     }
 }
 
 extension Ory.Path {
-    public var sessions: Ory.Path.Sessions { .init(contract: contract) }
+    public var workspaces: Ory.Path.Workspaces { .init(contract: contract) }
 }
 
-extension Ory.Path.Sessions {
-    public func list(_ query: OryContracts2.Sessions.Request.ListQuery, _ headers: OryContracts2.Sessions.Request.ListHeaders) async throws(Ory.Failure) -> [Ory.Session] {
-        try await self.contract.sessions.list(query, headers).body
+extension Ory.Path.Workspaces {
+    public func list(pageSize: Int64? = nil, pageToken: String? = nil) async throws(Ory.Failure) -> Ory.ListWorkspaces {
+        try await self.contract.workspaces.list(OryContracts3.Workspaces.Request.ListQuery(pageSize: pageSize, pageToken: pageToken))
     }
 
-    public func delete(xSessionToken: String? = nil, cookie: String? = nil) async throws(Ory.Failure) -> Ory.DeleteMySessionsCount {
-        try await self.contract.sessions.delete(OryContracts2.Sessions.Request.DeleteHeaders(xSessionToken: xSessionToken, cookie: cookie))
-    }
-
-    public func listReply(
-        _ query: OryContracts2.Sessions.Request.ListQuery,
-        _ headers: OryContracts2.Sessions.Request.ListHeaders
-    ) async throws(Ory.Failure) -> HTTP.Reply.Message<OryContracts2.Sessions.Reply.ListHeaders, [Ory.Session]> {
-        try await self.contract.sessions.list(query, headers)
-    }
+    public func create(name: String) async throws(Ory.Failure) -> Ory.Workspace { try await self.contract.workspaces.create(OryContracts3.Workspaces.Request.Create(name: name)) }
 }

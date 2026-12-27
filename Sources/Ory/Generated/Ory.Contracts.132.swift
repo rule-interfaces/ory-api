@@ -1,22 +1,16 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.SelfService {
-    public struct Registration: Sendable {
+extension Ory.Path {
+    public struct Userinfo: Sendable {
         package let contract: OryContracts.API
     }
 }
 
-extension Ory.Path.SelfService {
-    public var registration: Ory.Path.SelfService.Registration { .init(contract: contract) }
+extension Ory.Path {
+    public var userinfo: Ory.Path.Userinfo { .init(contract: contract) }
 }
 
-extension Ory.Path.SelfService.Registration {
-    public func update(
-        _ query: OryContracts2.SelfService.Registration.Request.UpdateQuery,
-        _ headers: OryContracts2.SelfService.Registration.Request.UpdateHeaders,
-        _ request: Ory.UpdateRegistrationFlowBody
-    ) async throws(Ory.Failure) -> Ory.SuccessfulNativeRegistration {
-        try await self.contract.selfService.registration.update(query, headers, request)
-    }
+extension Ory.Path.Userinfo {
+    public func get(dpoP: String? = nil) async throws(Ory.Failure) -> Ory.OidcUserInfo { try await self.contract.userinfo.get(OryContracts2.Userinfo.Request.GetHeaders(dpoP: dpoP)) }
 }

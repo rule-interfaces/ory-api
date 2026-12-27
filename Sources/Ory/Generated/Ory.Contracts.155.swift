@@ -1,49 +1,69 @@
-public import JSON
-public import Ory_Contracts_2
+public import Coder
+public import IETF_RFC_3339
+import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.V2alpha1.Admin.IssuedApiKeys {
-    public struct Item: Sendable {
+extension Ory.Path.ProjectsStep.Organization {
+    public struct OnboardingPortalLinks: Sendable {
         package let contract: OryContracts.API
-        package let keyId: String
+        package let projectId: String
+        package let organizationId: String
     }
 }
 
-extension Ory.Path.V2alpha1.Admin.IssuedApiKeys {
-    public func callAsFunction(_ keyId: String) -> Ory.Path.V2alpha1.Admin.IssuedApiKeys.Item { .init(contract: contract, keyId: keyId) }
+extension Ory.Path.ProjectsStep.Organization {
+    public var onboardingPortalLinks: Ory.Path.ProjectsStep.Organization.OnboardingPortalLinks { .init(contract: contract, projectId: projectId, organizationId: organizationId) }
 }
 
-extension Ory.Path.V2alpha1.Admin.IssuedApiKeys.Item {
-    public func get() async throws(Ory.Failure) -> Ory.IssuedApiKey { try await self.contract.v2alpha1.admin.issuedApiKeys.get(keyId: self.keyId) }
-
-    public func update(
-        _ query: OryContracts2.V2alpha1.Admin.IssuedApiKeys.Request.UpdateQuery,
-        _ request: OryContracts2.V2alpha1.Admin.IssuedApiKeys.Request.Update
-    ) async throws(Ory.Failure) -> Ory.IssuedApiKey {
-        try await self.contract.v2alpha1.admin.issuedApiKeys.update(keyId: self.keyId, query, request)
+extension Ory.Path.ProjectsStep.Organization.OnboardingPortalLinks {
+    public func list() async throws(Ory.Failure) -> Ory.OrganizationOnboardingPortalLinksResponse {
+        try await self.contract.projects.organizations.onboardingPortalLinks.list(projectId: self.projectId, organizationId: self.organizationId)
     }
 
-    public func revoke(description: String? = nil, reason: OryContracts2.V2alpha1.Admin.IssuedApiKeys.Request.Revoke.Reason? = nil) async throws(Ory.Failure) {
-        try await self.contract.v2alpha1.admin.issuedApiKeys.revoke(keyId: self.keyId, OryContracts2.V2alpha1.Admin.IssuedApiKeys.Request.Revoke(description: description, reason: reason))
-    }
-
-    public func rotate(
-        ipRestriction: Ory.IPRestriction? = nil,
-        metadata: JSON? = nil,
-        name: String? = nil,
-        rateLimitPolicy: Ory.RateLimitPolicy? = nil,
-        scopes: [String]? = nil,
-        visibility: OryContracts2.V2alpha1.Admin.IssuedApiKeys.Request.Rotate.Visibility? = nil
-    ) async throws(Ory.Failure) -> Ory.RotateIssuedApiKeyResponse {
-        try await self.contract.v2alpha1.admin.issuedApiKeys.rotate(
-            keyId: self.keyId,
-            OryContracts2.V2alpha1.Admin.IssuedApiKeys.Request.Rotate(
-                ipRestriction: ipRestriction,
-                metadata: metadata,
-                name: name,
-                rateLimitPolicy: rateLimitPolicy,
-                scopes: scopes,
-                visibility: visibility
+    public func create(
+        enableScim: Bool,
+        enableSso: Bool,
+        appleMapperUrl: String? = nil,
+        auth0MapperUrl: String? = nil,
+        customHostnameId: String? = nil,
+        expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        facebookMapperUrl: String? = nil,
+        genericOidcMapperUrl: String? = nil,
+        githubMapperUrl: String? = nil,
+        gitlabMapperUrl: String? = nil,
+        googleMapperUrl: String? = nil,
+        microsoftMapperUrl: String? = nil,
+        netidMapperUrl: String? = nil,
+        proxyAcsUrl: String? = nil,
+        proxyOidcRedirectUrl: String? = nil,
+        proxySamlAudienceOverride: String? = nil,
+        proxyScimServerUrl: String? = nil,
+        samlMapperUrl: String? = nil,
+        scimMapperUrl: String? = nil
+    ) async throws(Ory.Failure) -> Ory.OnboardingPortalLink {
+        try await self.contract.projects.organizations.onboardingPortalLinks.create(
+            projectId: self.projectId,
+            organizationId: self.organizationId,
+            OryContracts2.Projects.Organizations.OnboardingPortalLinks.Request.Create(
+                enableScim: enableScim,
+                enableSso: enableSso,
+                appleMapperUrl: appleMapperUrl,
+                auth0MapperUrl: auth0MapperUrl,
+                customHostnameId: customHostnameId,
+                expiresAt: expiresAt,
+                facebookMapperUrl: facebookMapperUrl,
+                genericOidcMapperUrl: genericOidcMapperUrl,
+                githubMapperUrl: githubMapperUrl,
+                gitlabMapperUrl: gitlabMapperUrl,
+                googleMapperUrl: googleMapperUrl,
+                microsoftMapperUrl: microsoftMapperUrl,
+                netidMapperUrl: netidMapperUrl,
+                proxyAcsUrl: proxyAcsUrl,
+                proxyOidcRedirectUrl: proxyOidcRedirectUrl,
+                proxySamlAudienceOverride: proxySamlAudienceOverride,
+                proxyScimServerUrl: proxyScimServerUrl,
+                samlMapperUrl: samlMapperUrl,
+                scimMapperUrl: scimMapperUrl
             )
         )
     }

@@ -1,21 +1,19 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.SelfService.Recovery {
-    public struct Flows: Sendable {
+extension Ory.Path.Sessions {
+    public struct Item: Sendable {
         package let contract: OryContracts.API
+        package let id: String
     }
 }
 
-extension Ory.Path.SelfService.Recovery {
-    public var flows: Ory.Path.SelfService.Recovery.Flows { .init(contract: contract) }
+extension Ory.Path.Sessions {
+    public func callAsFunction(_ id: String) -> Ory.Path.Sessions.Item { .init(contract: contract, id: id) }
 }
 
-extension Ory.Path.SelfService.Recovery.Flows {
-    public func get(
-        _ query: OryContracts2.SelfService.Recovery.Flows.Request.GetQuery,
-        _ headers: OryContracts2.SelfService.Recovery.Flows.Request.GetHeaders
-    ) async throws(Ory.Failure) -> Ory.RecoveryFlow {
-        try await self.contract.selfService.recovery.flows.get(query, headers)
+extension Ory.Path.Sessions.Item {
+    public func delete(xSessionToken: String? = nil, cookie: String? = nil) async throws(Ory.Failure) {
+        try await self.contract.sessions.delete(id: self.id, OryContracts2.Sessions.Request.DeleteIdHeaders(xSessionToken: xSessionToken, cookie: cookie))
     }
 }

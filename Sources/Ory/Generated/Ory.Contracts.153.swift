@@ -1,30 +1,48 @@
 public import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.V2alpha1.Admin.ImportedApiKeys {
-    public struct Item: Sendable {
+extension Ory.Path.ProjectsStep {
+    public struct EventStream: Sendable {
         package let contract: OryContracts.API
-        package let keyId: String
+        package let projectId: String
+        package let eventStreamId: String
     }
 }
 
-extension Ory.Path.V2alpha1.Admin.ImportedApiKeys {
-    public func callAsFunction(_ keyId: String) -> Ory.Path.V2alpha1.Admin.ImportedApiKeys.Item { .init(contract: contract, keyId: keyId) }
+extension Ory.Path.ProjectsStep {
+    public func eventStream(_ eventStreamId: String) -> Ory.Path.ProjectsStep.EventStream { .init(contract: contract, projectId: projectId, eventStreamId: eventStreamId) }
 }
 
-extension Ory.Path.V2alpha1.Admin.ImportedApiKeys.Item {
-    public func get() async throws(Ory.Failure) -> Ory.ImportedApiKey { try await self.contract.v2alpha1.admin.importedApiKeys.get(keyId: self.keyId) }
-
-    public func update(
-        _ query: OryContracts2.V2alpha1.Admin.ImportedApiKeys.Request.UpdateQuery,
-        _ request: OryContracts2.V2alpha1.Admin.ImportedApiKeys.Request.Update
-    ) async throws(Ory.Failure) -> Ory.ImportedApiKey {
-        try await self.contract.v2alpha1.admin.importedApiKeys.update(keyId: self.keyId, query, request)
+extension Ory.Path.ProjectsStep.EventStream {
+    public func replace(
+        eventTypes: [String]? = nil,
+        httpsAuthHeaderName: String? = nil,
+        httpsAuthSecret: String? = nil,
+        httpsAuthType: OryContracts2.Projects.Eventstreams.Request.Replace.HttpsAuthType? = nil,
+        httpsEndpoint: String? = nil,
+        includeSecurityContext: Bool? = nil,
+        roleArn: String? = nil,
+        status: OryContracts2.Projects.Eventstreams.Request.Replace.Status? = nil,
+        topicArn: String? = nil,
+        type: OryContracts2.Projects.Eventstreams.Request.Replace.TypeValue? = nil
+    ) async throws(Ory.Failure) -> Ory.EventStream {
+        try await self.contract.projects.eventstreams.replace(
+            projectId: self.projectId,
+            eventStreamId: self.eventStreamId,
+            OryContracts2.Projects.Eventstreams.Request.Replace(
+                eventTypes: eventTypes,
+                httpsAuthHeaderName: httpsAuthHeaderName,
+                httpsAuthSecret: httpsAuthSecret,
+                httpsAuthType: httpsAuthType,
+                httpsEndpoint: httpsEndpoint,
+                includeSecurityContext: includeSecurityContext,
+                roleArn: roleArn,
+                status: status,
+                topicArn: topicArn,
+                type: type
+            )
+        )
     }
 
-    public func delete() async throws(Ory.Failure) { try await self.contract.v2alpha1.admin.importedApiKeys.delete(keyId: self.keyId) }
-
-    public func revoke(description: String? = nil, reason: OryContracts2.V2alpha1.Admin.ImportedApiKeys.Request.Revoke.Reason? = nil) async throws(Ory.Failure) {
-        try await self.contract.v2alpha1.admin.importedApiKeys.revoke(keyId: self.keyId, OryContracts2.V2alpha1.Admin.ImportedApiKeys.Request.Revoke(description: description, reason: reason))
-    }
+    public func delete() async throws(Ory.Failure) { try await self.contract.projects.eventstreams.delete(projectId: self.projectId, eventStreamId: self.eventStreamId) }
 }

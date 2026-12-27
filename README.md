@@ -110,22 +110,21 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Ory.Path.Opl.Syntax` (struct)
 - `Ory.Path.Opl.Syntax.Check` (struct)
 - `Ory.Path.Projects` (struct)
-- `Ory.Path.Projects.Item` (struct)
-- `Ory.Path.Projects.Item.EventStream` (struct)
-- `Ory.Path.Projects.Item.Eventstreams` (struct)
-- `Ory.Path.Projects.Item.Opl` (struct)
-- `Ory.Path.Projects.Item.Opl.Validate` (struct)
-- `Ory.Path.Projects.Item.Organization` (struct)
-- `Ory.Path.Projects.Item.Organization.OnboardingPortalLink` (struct)
-- `Ory.Path.Projects.Item.Organization.OnboardingPortalLinks` (struct)
-- `Ory.Path.Projects.Item.Organizations` (struct)
-- `Ory.Path.Projects.Item.Revision` (struct)
-- `Ory.Path.Projects.Item.RevisionStep` (struct)
-- `Ory.Path.Projects.ItemStep` (struct)
-- `Ory.Path.Projects.ItemStep.Member` (struct)
-- `Ory.Path.Projects.ItemStep.Members` (struct)
-- `Ory.Path.Projects.ItemStep.Token` (struct)
-- `Ory.Path.Projects.ItemStep.Tokens` (struct)
+- `Ory.Path.ProjectsStep` (struct)
+- `Ory.Path.ProjectsStep.EventStream` (struct)
+- `Ory.Path.ProjectsStep.Eventstreams` (struct)
+- `Ory.Path.ProjectsStep.Member` (struct)
+- `Ory.Path.ProjectsStep.Members` (struct)
+- `Ory.Path.ProjectsStep.Opl` (struct)
+- `Ory.Path.ProjectsStep.Opl.Validate` (struct)
+- `Ory.Path.ProjectsStep.Organization` (struct)
+- `Ory.Path.ProjectsStep.Organization.OnboardingPortalLink` (struct)
+- `Ory.Path.ProjectsStep.Organization.OnboardingPortalLinks` (struct)
+- `Ory.Path.ProjectsStep.Organizations` (struct)
+- `Ory.Path.ProjectsStep.Revision` (struct)
+- `Ory.Path.ProjectsStep.RevisionStep` (struct)
+- `Ory.Path.ProjectsStep.Token` (struct)
+- `Ory.Path.ProjectsStep.Tokens` (struct)
 - `Ory.Path.RelationTuples` (struct)
 - `Ory.Path.RelationTuples.Batch` (struct)
 - `Ory.Path.RelationTuples.Batch.Check` (struct)
@@ -524,8 +523,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `OryContracts2.Projects.Members`
 
-- `list(project:)`: `GET https://api.console.ory.com/projects/{project}/members`
-- `delete(project:member:)`: `DELETE https://api.console.ory.com/projects/{project}/members/{member}`
+- `list(projectId:)`: `GET https://api.console.ory.com/projects/{projectId}/members`
+- `delete(projectId:member:)`: `DELETE https://api.console.ory.com/projects/{projectId}/members/{member}`
 
 ### `OryContracts2.Projects.Opl.Validate`
 
@@ -552,9 +551,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `OryContracts2.Projects.Tokens`
 
-- `list(project:)`: `GET https://api.console.ory.com/projects/{project}/tokens`
-- `create(project:_:)`: `POST https://api.console.ory.com/projects/{project}/tokens`
-- `delete(project:tokenId:)`: `DELETE https://api.console.ory.com/projects/{project}/tokens/{tokenId}`
+- `list(projectId:)`: `GET https://api.console.ory.com/projects/{projectId}/tokens`
+- `create(projectId:_:)`: `POST https://api.console.ory.com/projects/{projectId}/tokens`
+- `delete(projectId:tokenId:)`: `DELETE https://api.console.ory.com/projects/{projectId}/tokens/{tokenId}`
 
 ### `OryContracts2.RelationTuples`
 

@@ -1,21 +1,18 @@
 public import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.RelationTuples.Batch {
-    public struct Check: Sendable {
+extension Ory.Path.SelfService {
+    public struct Logout: Sendable {
         package let contract: OryContracts.API
     }
 }
 
-extension Ory.Path.RelationTuples.Batch {
-    public var check: Ory.Path.RelationTuples.Batch.Check { .init(contract: contract) }
+extension Ory.Path.SelfService {
+    public var logout: Ory.Path.SelfService.Logout { .init(contract: contract) }
 }
 
-extension Ory.Path.RelationTuples.Batch.Check {
-    public func create(
-        _ query: OryContracts2.RelationTuples.Batch.Check.Request.CreateQuery,
-        _ request: OryContracts2.RelationTuples.Batch.Check.Request.Create
-    ) async throws(Ory.Failure) -> Ory.BatchCheckPermissionResult {
-        try await self.contract.relationTuples.batch.check.create(query, request)
+extension Ory.Path.SelfService.Logout {
+    public func get(_ query: OryContracts2.SelfService.Logout.Request.GetQuery, _ headers: OryContracts2.SelfService.Logout.Request.GetHeaders) async throws(Ory.Failure) {
+        try await self.contract.selfService.logout.get(query, headers)
     }
 }

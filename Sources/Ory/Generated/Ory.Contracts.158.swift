@@ -1,16 +1,18 @@
 import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.V2alpha1.DerivedKeys {
-    public struct JwksJson: Sendable {
+extension Ory.Path.ProjectsStep {
+    public struct Member: Sendable {
         package let contract: OryContracts.API
+        package let projectId: String
+        package let member: String
     }
 }
 
-extension Ory.Path.V2alpha1.DerivedKeys {
-    public var jwksJson: Ory.Path.V2alpha1.DerivedKeys.JwksJson { .init(contract: contract) }
+extension Ory.Path.ProjectsStep {
+    public func member(_ member: String) -> Ory.Path.ProjectsStep.Member { .init(contract: contract, projectId: projectId, member: member) }
 }
 
-extension Ory.Path.V2alpha1.DerivedKeys.JwksJson {
-    public func get() async throws(Ory.Failure) -> Ory.GetJWKSResponse { try await self.contract.v2alpha1.derivedKeys.jwksJson.get() }
+extension Ory.Path.ProjectsStep.Member {
+    public func delete() async throws(Ory.Failure) { try await self.contract.projects.members.delete(projectId: self.projectId, member: self.member) }
 }

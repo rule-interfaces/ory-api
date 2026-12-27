@@ -19,7 +19,8 @@
   "steps": {
     "/admin/identities/{id}/credentials/{type}": "credential",
     "/admin/keys/{set}": "keys",
-    "/admin/keys/{set}/{kid}": "key"
+    "/admin/keys/{set}/{kid}": "key",
+    "/projects/{project_id}": "projects"
   },
   "corrections": {
     "paths": {
@@ -83,6 +84,334 @@
               }
             }
           }
+        }
+      },
+      "/projects/{project}/members": null,
+      "/projects/{project_id}/members": {
+        "get": {
+          "description": "This endpoint requires the user to be a member of the project with the role `OWNER` or `DEVELOPER`.",
+          "operationId": "getProjectMembers",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/projectMembers"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "401": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/genericError"
+                  }
+                }
+              },
+              "description": "Error response"
+            },
+            "406": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/genericError"
+                  }
+                }
+              },
+              "description": "Error response"
+            },
+            "default": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/genericError"
+                  }
+                }
+              },
+              "description": "Error response"
+            }
+          },
+          "security": [
+            {
+              "oryWorkspaceApiKey": []
+            }
+          ],
+          "servers": [
+            {
+              "description": "The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.",
+              "url": "https://api.console.ory.com"
+            }
+          ],
+          "summary": "Get all members associated with this project",
+          "tags": [
+            "project"
+          ],
+          "x-ory-ratelimit-bucket": "backoffice-admin-low"
+        }
+      },
+      "/projects/{project}/members/{member}": null,
+      "/projects/{project_id}/members/{member}": {
+        "delete": {
+          "description": "This also closes their open invites to this project: accepted invites become `removed` and pending invites become `cancelled`.\nThis endpoint requires the user to be a member of the project with the role `OWNER`.",
+          "operationId": "removeProjectMember",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "in": "path",
+              "name": "member",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "$ref": "#/components/responses/emptyResponse"
+            },
+            "401": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/genericError"
+                  }
+                }
+              },
+              "description": "Error response"
+            },
+            "406": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/genericError"
+                  }
+                }
+              },
+              "description": "Error response"
+            },
+            "default": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/genericError"
+                  }
+                }
+              },
+              "description": "Error response"
+            }
+          },
+          "security": [
+            {
+              "oryWorkspaceApiKey": []
+            }
+          ],
+          "servers": [
+            {
+              "description": "The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.",
+              "url": "https://api.console.ory.com"
+            }
+          ],
+          "summary": "Remove a member associated with this project",
+          "tags": [
+            "project"
+          ],
+          "x-ory-ratelimit-bucket": "backoffice-admin-low"
+        }
+      },
+      "/projects/{project}/tokens": null,
+      "/projects/{project_id}/tokens": {
+        "get": {
+          "description": "A list of all the project's API keys.",
+          "operationId": "listProjectApiKeys",
+          "parameters": [
+            {
+              "description": "The Project ID or Project slug",
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/projectApiKeys"
+                  }
+                }
+              },
+              "description": "OK"
+            },
+            "default": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/errorGeneric"
+                  }
+                }
+              },
+              "description": "JSON API Error Response"
+            }
+          },
+          "security": [
+            {
+              "oryWorkspaceApiKey": []
+            }
+          ],
+          "servers": [
+            {
+              "description": "The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.",
+              "url": "https://api.console.ory.com"
+            }
+          ],
+          "summary": "List a project's API keys",
+          "tags": [
+            "project"
+          ],
+          "x-ory-ratelimit-bucket": "backoffice-admin-low"
+        },
+        "post": {
+          "description": "Create an API key for a project.",
+          "operationId": "createProjectApiKey",
+          "parameters": [
+            {
+              "description": "The Project ID or Project slug",
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/createProjectApiKeyBody"
+                }
+              }
+            },
+            "x-originalParamName": "Body"
+          },
+          "responses": {
+            "201": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/projectApiKey"
+                  }
+                }
+              },
+              "description": "Created"
+            },
+            "default": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/errorGeneric"
+                  }
+                }
+              },
+              "description": "JSON API Error Response"
+            }
+          },
+          "security": [
+            {
+              "oryWorkspaceApiKey": []
+            }
+          ],
+          "servers": [
+            {
+              "description": "The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.",
+              "url": "https://api.console.ory.com"
+            }
+          ],
+          "summary": "Create project API key",
+          "tags": [
+            "project"
+          ],
+          "x-ory-ratelimit-bucket": "backoffice-admin-low"
+        }
+      },
+      "/projects/{project}/tokens/{token_id}": null,
+      "/projects/{project_id}/tokens/{token_id}": {
+        "delete": {
+          "description": "Deletes an API key and immediately removes it.",
+          "operationId": "deleteProjectApiKey",
+          "parameters": [
+            {
+              "description": "The Project ID or Project slug",
+              "in": "path",
+              "name": "project_id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "description": "The Token ID",
+              "in": "path",
+              "name": "token_id",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "$ref": "#/components/responses/emptyResponse"
+            },
+            "default": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/errorGeneric"
+                  }
+                }
+              },
+              "description": "JSON API Error Response"
+            }
+          },
+          "security": [
+            {
+              "oryWorkspaceApiKey": []
+            }
+          ],
+          "servers": [
+            {
+              "description": "The Ory Network control plane API which is used to manage your Ory Network projects and workspaces.",
+              "url": "https://api.console.ory.com"
+            }
+          ],
+          "summary": "Delete project API key",
+          "tags": [
+            "project"
+          ],
+          "x-ory-ratelimit-bucket": "backoffice-admin-low"
         }
       }
     },

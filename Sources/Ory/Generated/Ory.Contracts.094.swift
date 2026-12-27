@@ -1,18 +1,18 @@
-import Ory_Contracts_2
+public import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.Projects.ItemStep {
-    public struct Member: Sendable {
+extension Ory.Path.SelfService.Login {
+    public struct Api: Sendable {
         package let contract: OryContracts.API
-        package let project: String
-        package let member: String
     }
 }
 
-extension Ory.Path.Projects.ItemStep {
-    public func member(_ member: String) -> Ory.Path.Projects.ItemStep.Member { .init(contract: contract, project: project, member: member) }
+extension Ory.Path.SelfService.Login {
+    public var api: Ory.Path.SelfService.Login.Api { .init(contract: contract) }
 }
 
-extension Ory.Path.Projects.ItemStep.Member {
-    public func delete() async throws(Ory.Failure) { try await self.contract.projects.members.delete(project: self.project, member: self.member) }
+extension Ory.Path.SelfService.Login.Api {
+    public func get(_ query: OryContracts2.SelfService.Login.Api.Request.GetQuery, _ headers: OryContracts2.SelfService.Login.Api.Request.GetHeaders) async throws(Ory.Failure) -> Ory.LoginFlow {
+        try await self.contract.selfService.login.api.get(query, headers)
+    }
 }

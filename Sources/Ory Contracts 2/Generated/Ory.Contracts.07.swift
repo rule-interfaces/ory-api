@@ -11,8 +11,8 @@ extension OryContracts2.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Members: Members.Interface, Sendable {
         public protocol Interface {
-            func list(project: String) async throws(Ory.Failure) -> [Ory.ProjectMember]
-            func delete(project: String, member: String) async throws(Ory.Failure)
+            func list(projectId: String) async throws(Ory.Failure) -> [Ory.ProjectMember]
+            func delete(projectId: String, member: String) async throws(Ory.Failure)
         }
     }
 }
@@ -24,7 +24,7 @@ extension OryContracts2.Projects.Members.List: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "projects"
-        \.project
+        \.projectId
         "members"
         HTTP.Target.Origin("https://api.console.ory.com")
     }
@@ -35,7 +35,7 @@ extension OryContracts2.Projects.Members.Delete: HTTP.Acknowledged {
     public static var route: HTTP.Route<Input> {
         .delete
         "projects"
-        \.project
+        \.projectId
         "members"
         \.member
         HTTP.Target.Origin("https://api.console.ory.com")

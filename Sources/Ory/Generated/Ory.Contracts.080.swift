@@ -1,34 +1,40 @@
 import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.Projects {
-    public struct Item: Sendable {
+extension Ory.Path {
+    public struct RelationTuples: Sendable {
         package let contract: OryContracts.API
-        package let projectId: String
     }
 }
 
-extension Ory.Path.Projects {
-    public func callAsFunction(_ projectId: String) -> Ory.Path.Projects.Item { .init(contract: contract, projectId: projectId) }
+extension Ory.Path {
+    public var relationTuples: Ory.Path.RelationTuples { .init(contract: contract) }
 }
 
-extension Ory.Path.Projects.Item {
-    public func get() async throws(Ory.Failure) -> Ory.Project { try await self.contract.projects.get(projectId: self.projectId) }
-
-    public func replace(
-        corsAdmin: Ory.ProjectCors,
-        corsPublic: Ory.ProjectCors,
-        name: String,
-        organizations: [Ory.BasicOrganization],
-        services: Ory.ProjectServices
-    ) async throws(Ory.Failure) -> Ory.SuccessfulProjectUpdate {
-        try await self.contract.projects.replace(
-            projectId: self.projectId,
-            OryContracts2.Projects.Request.Replace(corsAdmin: corsAdmin, corsPublic: corsPublic, name: name, organizations: organizations, services: services)
+extension Ory.Path.RelationTuples {
+    public func list(
+        pageSize: Int64? = nil,
+        pageToken: String? = nil,
+        namespace: String? = nil,
+        object: String? = nil,
+        relation: String? = nil,
+        subjectId: String? = nil,
+        subjectSetNamespace: String? = nil,
+        subjectSetObject: String? = nil,
+        subjectSetRelation: String? = nil
+    ) async throws(Ory.Failure) -> Ory.Relationships {
+        try await self.contract.relationTuples.list(
+            OryContracts2.RelationTuples.Request.ListQuery(
+                pageSize: pageSize,
+                pageToken: pageToken,
+                namespace: namespace,
+                object: object,
+                relation: relation,
+                subjectId: subjectId,
+                subjectSetNamespace: subjectSetNamespace,
+                subjectSetObject: subjectSetObject,
+                subjectSetRelation: subjectSetRelation
+            )
         )
     }
-
-    public func update(_ request: [Ory.JsonPatch]) async throws(Ory.Failure) -> Ory.SuccessfulProjectUpdate { try await self.contract.projects.update(projectId: self.projectId, request) }
-
-    public func delete() async throws(Ory.Failure) { try await self.contract.projects.delete(projectId: self.projectId) }
 }

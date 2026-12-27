@@ -15,9 +15,9 @@ extension OryContracts2.Projects {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Tokens: Tokens.Interface, Sendable {
         public protocol Interface {
-            func list(project: String) async throws(Ory.Failure) -> [Ory.ProjectApiKey]
-            func create(project: String, _ request: OryContracts2.Projects.Tokens.Request.Create) async throws(Ory.Failure) -> Ory.ProjectApiKey
-            func delete(project: String, tokenId: String) async throws(Ory.Failure)
+            func list(projectId: String) async throws(Ory.Failure) -> [Ory.ProjectApiKey]
+            func create(projectId: String, _ request: OryContracts2.Projects.Tokens.Request.Create) async throws(Ory.Failure) -> Ory.ProjectApiKey
+            func delete(projectId: String, tokenId: String) async throws(Ory.Failure)
         }
     }
 }
@@ -29,7 +29,7 @@ extension OryContracts2.Projects.Tokens.List: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "projects"
-        \.project
+        \.projectId
         "tokens"
         HTTP.Target.Origin("https://api.console.ory.com")
     }
@@ -40,7 +40,7 @@ extension OryContracts2.Projects.Tokens.Create: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "projects"
-        \.project
+        \.projectId
         "tokens"
         HTTP.Body.json(OryContracts2.Projects.Tokens.Request.Create.self)
         HTTP.Target.Origin("https://api.console.ory.com")
@@ -52,7 +52,7 @@ extension OryContracts2.Projects.Tokens.Delete: HTTP.Acknowledged {
     public static var route: HTTP.Route<Input> {
         .delete
         "projects"
-        \.project
+        \.projectId
         "tokens"
         \.tokenId
         HTTP.Target.Origin("https://api.console.ory.com")

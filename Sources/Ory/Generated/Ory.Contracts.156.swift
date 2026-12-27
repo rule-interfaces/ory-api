@@ -1,19 +1,34 @@
-public import JSON
-public import Ory_Contracts_2
+public import Coder
+public import IETF_RFC_3339
+import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.V2alpha1 {
-    public struct ApiKeys: Sendable {
+extension Ory.Path.ProjectsStep.Organization {
+    public struct OnboardingPortalLink: Sendable {
         package let contract: OryContracts.API
+        package let projectId: String
+        package let organizationId: String
+        package let onboardingPortalLinkId: String
     }
 }
 
-extension Ory.Path.V2alpha1 {
-    public var apiKeys: Ory.Path.V2alpha1.ApiKeys { .init(contract: contract) }
+extension Ory.Path.ProjectsStep.Organization {
+    public func onboardingPortalLink(_ onboardingPortalLinkId: String) -> Ory.Path.ProjectsStep.Organization.OnboardingPortalLink {
+        .init(contract: contract, projectId: projectId, organizationId: organizationId, onboardingPortalLinkId: onboardingPortalLinkId)
+    }
 }
 
-extension Ory.Path.V2alpha1.ApiKeys {
-    public func selfRevoke(credential: String? = nil, reason: OryContracts2.V2alpha1.ApiKeys.Request.SelfRevoke.Reason? = nil) async throws(Ory.Failure) -> JSON {
-        try await self.contract.v2alpha1.apiKeys.selfRevoke(OryContracts2.V2alpha1.ApiKeys.Request.SelfRevoke(credential: credential, reason: reason))
+extension Ory.Path.ProjectsStep.Organization.OnboardingPortalLink {
+    public func update(enableScim: Bool, enableSso: Bool, expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) async throws(Ory.Failure) -> Ory.OnboardingPortalLink {
+        try await self.contract.projects.organizations.onboardingPortalLinks.update(
+            projectId: self.projectId,
+            organizationId: self.organizationId,
+            onboardingPortalLinkId: self.onboardingPortalLinkId,
+            OryContracts2.Projects.Organizations.OnboardingPortalLinks.Request.Update(enableScim: enableScim, enableSso: enableSso, expiresAt: expiresAt)
+        )
+    }
+
+    public func delete() async throws(Ory.Failure) {
+        try await self.contract.projects.organizations.onboardingPortalLinks.delete(projectId: self.projectId, organizationId: self.organizationId, onboardingPortalLinkId: self.onboardingPortalLinkId)
     }
 }

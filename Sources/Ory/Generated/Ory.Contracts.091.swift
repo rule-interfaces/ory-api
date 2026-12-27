@@ -1,12 +1,16 @@
+import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.Projects {
-    public struct ItemStep: Sendable {
+extension Ory.Path.SelfService.FedCm {
+    public struct Parameters: Sendable {
         package let contract: OryContracts.API
-        package let project: String
     }
 }
 
-extension Ory.Path.Projects {
-    public func callAsFunction(_ project: String) -> Ory.Path.Projects.ItemStep { .init(contract: contract, project: project) }
+extension Ory.Path.SelfService.FedCm {
+    public var parameters: Ory.Path.SelfService.FedCm.Parameters { .init(contract: contract) }
+}
+
+extension Ory.Path.SelfService.FedCm.Parameters {
+    public func get() async throws(Ory.Failure) -> Ory.CreateFedcmFlowResponse { try await self.contract.selfService.fedCm.parameters.get() }
 }

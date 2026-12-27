@@ -19,6 +19,7 @@ description's own words:
 | Correction | Source |
 |---|---|
 | `GET /.well-known/ory/webauthn.js` answers with `text/javascript`, not JSON | `x/webauthnx/handler.go` of ory/kratos |
+| the members and tokens of a project stand below `{project_id}`, as every other call of a project does; with two names for one place, `projects("id")` was ambiguous | the description itself |
 | the lists of identities, sessions, courier messages and identity schemas give the header `Link` | `identity/handler.go`, `session/handler.go`, `courier/handler.go`, `schema/handler.go` of ory/kratos |
 | the redirects of `/oauth2/auth` and `/oauth2/sessions/logout` are replies beside the 200, so their `Location` is read | the description's own response components |
 

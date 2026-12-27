@@ -67,6 +67,13 @@ extension `Ory.API Tests` {
     }
 
     @Test
+    func `one step of a project leads to its tokens and to itself`() async throws {
+        let ory = Self.answering(.noContent)
+        try await ory.projects("p1").token("t1").delete()
+        try await ory.projects("p1").delete()
+    }
+
+    @Test
     func `the authorize endpoint gives the address it redirects to`() async throws {
         let ory = Self.answering(.found, headers: [try Self.field("Location", "https://app.example.com/login?login_challenge=c")])
         let reply = try await ory.oauth2.auth.getReply(clientId: "client")

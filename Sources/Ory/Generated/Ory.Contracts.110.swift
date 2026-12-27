@@ -1,18 +1,16 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.SelfService.Login {
-    public struct Api: Sendable {
+extension Ory.Path.SelfService.Methods.Saml {
+    public struct Metadata: Sendable {
         package let contract: OryContracts.API
     }
 }
 
-extension Ory.Path.SelfService.Login {
-    public var api: Ory.Path.SelfService.Login.Api { .init(contract: contract) }
+extension Ory.Path.SelfService.Methods.Saml {
+    public var metadata: Ory.Path.SelfService.Methods.Saml.Metadata { .init(contract: contract) }
 }
 
-extension Ory.Path.SelfService.Login.Api {
-    public func get(_ query: OryContracts2.SelfService.Login.Api.Request.GetQuery, _ headers: OryContracts2.SelfService.Login.Api.Request.GetHeaders) async throws(Ory.Failure) -> Ory.LoginFlow {
-        try await self.contract.selfService.login.api.get(query, headers)
-    }
+extension Ory.Path.SelfService.Methods.Saml.Metadata {
+    public func get() async throws(Ory.Failure) -> String { try await self.contract.selfService.methods.saml.metadata.get() }
 }

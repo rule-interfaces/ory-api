@@ -1,25 +1,21 @@
-public import HTTP
-public import HTTP_Router_Reply
-import Ory_Contracts_2
+public import Ory_Contracts_2
 public import Ory_Types
 
-extension Ory.Path.SelfService.Methods.Saml.IdpInitiated {
-    public struct Item: Sendable {
+extension Ory.Path.SelfService.Settings {
+    public struct Flows: Sendable {
         package let contract: OryContracts.API
-        package let provider: String
     }
 }
 
-extension Ory.Path.SelfService.Methods.Saml.IdpInitiated {
-    public func callAsFunction(_ provider: String) -> Ory.Path.SelfService.Methods.Saml.IdpInitiated.Item { .init(contract: contract, provider: provider) }
+extension Ory.Path.SelfService.Settings {
+    public var flows: Ory.Path.SelfService.Settings.Flows { .init(contract: contract) }
 }
 
-extension Ory.Path.SelfService.Methods.Saml.IdpInitiated.Item {
-    public func get(code: String) async throws(Ory.Failure) {
-        _ = try await self.contract.selfService.methods.saml.idpInitiated.get(provider: self.provider, OryContracts2.SelfService.Methods.Saml.IdpInitiated.Request.GetQuery(code: code))
-    }
-
-    public func getReply(code: String) async throws(Ory.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, HTTP.Reply.Nothing> {
-        try await self.contract.selfService.methods.saml.idpInitiated.get(provider: self.provider, OryContracts2.SelfService.Methods.Saml.IdpInitiated.Request.GetQuery(code: code))
+extension Ory.Path.SelfService.Settings.Flows {
+    public func get(
+        _ query: OryContracts2.SelfService.Settings.Flows.Request.GetQuery,
+        _ headers: OryContracts2.SelfService.Settings.Flows.Request.GetHeaders
+    ) async throws(Ory.Failure) -> Ory.SettingsFlow {
+        try await self.contract.selfService.settings.flows.get(query, headers)
     }
 }

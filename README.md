@@ -1,6 +1,8 @@
 # ory-api
 
-An unofficial interface for the Ory API. Not affiliated with Ory.
+An unofficial interface for the Ory API. Not affiliated with or endorsed by Ory.
+
+Ory's API as a Swift interface package, generated from the vendor's description.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 

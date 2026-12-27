@@ -1,0 +1,163 @@
+{
+  "namespace": "Ory",
+  "spelling": {
+    "verb": ":"
+  },
+  "operations": {
+    "POST /admin/keys/{set}": "create",
+    "PUT /admin/relation-tuples": "create",
+    "POST /admin/sessions": "manage",
+    "POST /self-service/login": "update",
+    "POST /self-service/recovery": "update",
+    "POST /self-service/registration": "update",
+    "POST /self-service/settings": "update",
+    "POST /self-service/verification": "update",
+    "POST /self-service/fed-cm/token": "update",
+    "POST /self-service/methods/saml/acs/{provider}": "create",
+    "POST /self-service/methods/saml/init/{provider}": "create"
+  },
+  "steps": {
+    "/admin/identities/{id}/credentials/{type}": "credential",
+    "/admin/keys/{set}": "keys",
+    "/admin/keys/{set}/{kid}": "key"
+  },
+  "corrections": {
+    "paths": {
+      "/projects/{project_id}/organizations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/relation-tuples": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2alpha1/admin/importedApiKeys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2alpha1/admin/issuedApiKeys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/workspaces/{workspace}/projects": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/workspaces": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/projects/{project_id}/eventstreams": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/projects/{project_id}/organizations/{organization_id}/onboarding-portal-links": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/namespaces": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/.well-known/ory/webauthn.js": {
+        "x-place": "/.well-known/webauthn.js",
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": null,
+                "text/javascript": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "responses": {
+        "identitySchemas": {
+          "headers": {
+            "link": {
+              "description": "Links to the first page and, except on the last page, to the next page. For example, for the client list:\n\n</admin/clients?page_size=50&page_token=...>; rel=\"first\",</admin/clients?page_size=50&page_token=...>; rel=\"next\"\n\nTo get the next page, request the `next` link or pass its `page_token`.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "listCourierMessages": {
+          "headers": {
+            "link": {
+              "description": "Links to the first page and, except on the last page, to the next page. For example, for the client list:\n\n</admin/clients?page_size=50&page_token=...>; rel=\"first\",</admin/clients?page_size=50&page_token=...>; rel=\"next\"\n\nTo get the next page, request the `next` link or pass its `page_token`.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "listIdentities": {
+          "headers": {
+            "link": {
+              "description": "Links to the first page and, except on the last page, to the next page. For example, for the client list:\n\n</admin/clients?page_size=50&page_token=...>; rel=\"first\",</admin/clients?page_size=50&page_token=...>; rel=\"next\"\n\nTo get the next page, request the `next` link or pass its `page_token`.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "listIdentitySessions": {
+          "headers": {
+            "link": {
+              "description": "Links to the first page and, except on the last page, to the next page. For example, for the client list:\n\n</admin/clients?page_size=50&page_token=...>; rel=\"first\",</admin/clients?page_size=50&page_token=...>; rel=\"next\"\n\nTo get the next page, request the `next` link or pass its `page_token`.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "listMySessions": {
+          "headers": {
+            "link": {
+              "description": "Links to the first page and, except on the last page, to the next page. For example, for the client list:\n\n</admin/clients?page_size=50&page_token=...>; rel=\"first\",</admin/clients?page_size=50&page_token=...>; rel=\"next\"\n\nTo get the next page, request the `next` link or pass its `page_token`.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "listSessions": {
+          "headers": {
+            "link": {
+              "description": "Links to the first page and, except on the last page, to the next page. For example, for the client list:\n\n</admin/clients?page_size=50&page_token=...>; rel=\"first\",</admin/clients?page_size=50&page_token=...>; rel=\"next\"\n\nTo get the next page, request the `next` link or pass its `page_token`.",
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "oAuth2AuthorizeRedirectToUserInterface": {
+          "x-success": true
+        },
+        "oAuth2AuthorizeRedirectToClient": {
+          "x-success": true
+        },
+        "oidcLogoutRedirect": {
+          "x-success": true
+        }
+      }
+    }
+  }
+}

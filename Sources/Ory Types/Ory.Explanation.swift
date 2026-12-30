@@ -1,10 +1,12 @@
 import Coder_Macros
+public import HTTP
+public import HTTP_Router_JSON
 public import JSON
 public import JSON_Macros
 
-extension Ory.Failure {
+extension Ory {
     @Coded(keys: .snake, nulls: .omitted)
-    @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Explanation: JSON.Coded, HTTP.Explanation, Hashable, Sendable {
         public var error: JSON?
         public var errorDescription: String?
         public var message: String?
@@ -17,7 +19,7 @@ extension Ory.Failure {
     }
 }
 
-extension Ory.Failure.Explanation {
+extension Ory.Explanation {
     public init(code: String?, reason: String?) {
         self.init(error: code.map(JSON.string), errorDescription: reason)
     }

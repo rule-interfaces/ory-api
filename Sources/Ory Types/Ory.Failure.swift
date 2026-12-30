@@ -1,10 +1,6 @@
-public import Byte
-public import IETF_RFC_9110
+public import HTTP
+public import HTTP_Router_JSON
 
 extension Ory {
-    @frozen public enum Failure: Swift.Error, Hashable, Sendable {
-        case refused(IETF.RFC.`9110`.Status, code: String?, reason: String?, content: [Byte])
-        case unreachable
-        case unreadable
-    }
+    public typealias Failure = HTTP.Explained<Ory.Explanation>
 }

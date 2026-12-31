@@ -1,7 +1,7 @@
 public import Ory_Types
 
 extension Ory.Project {
-    @frozen public struct Slug: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Slug: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {

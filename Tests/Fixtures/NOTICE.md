@@ -1,12 +1,12 @@
 # Notice
 
 `openapi.json` in this folder is Ory's description of the APIs of Ory Network, copied from
-https://github.com/ory/sdk at commit `aa3ade96444c72e6f6dba4d39496e1801261111c` (committed 18 December 2026), where it
-is `spec/client/v1.22.106.json`. It was copied on 27 December 2026; it was then still the newest version there. It is
-licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from that commit. That repository
-has no `NOTICE` file.
+https://github.com/ory/sdk, where it is the file `spec/client/<version>.json` whose version
+`spec/client/latest` names. The weekly update (`.github/workflows/update.yml`) copies it again; the history of this
+folder says when it changed. It is licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged
+from that repository; the update stops when the licence there differs. That repository has no `NOTICE` file.
 
-The file was not changed: it is byte-identical to the one at that commit.
+The file is not changed: it is byte-identical to Ory's.
 
 Ory's clients are generated from this file (`scripts/generate.sh` of that repository).
 `clients/client/go/api/openapi.yaml` is one of the outputs, so the source is taken and not the output.

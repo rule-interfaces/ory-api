@@ -1,4 +1,4 @@
-public import Ory_Contracts_1
+import Ory_Contracts_1
 public import Ory_Types
 
 extension Ory.Path.Admin.Oauth2.Auth.Requests.Consent {
@@ -13,9 +13,22 @@ extension Ory.Path.Admin.Oauth2.Auth.Requests.Consent {
 
 extension Ory.Path.Admin.Oauth2.Auth.Requests.Consent.Reject {
     public func replace(
-        _ query: OryContracts1.Admin.Oauth2.Auth.Requests.Consent.Reject.Request.ReplaceQuery,
-        _ request: OryContracts1.Admin.Oauth2.Auth.Requests.Consent.Reject.Request.Replace
+        consentChallenge: String,
+        error: String? = nil,
+        errorDebug: String? = nil,
+        errorDescription: String? = nil,
+        errorHint: String? = nil,
+        statusCode: Int64? = nil
     ) async throws(Ory.Failure) -> Ory.OAuth2RedirectTo {
-        try await self.contract.admin.oauth2.auth.requests.consent.reject.replace(query, request)
+        try await self.contract.admin.oauth2.auth.requests.consent.reject.replace(
+            OryContracts1.Admin.Oauth2.Auth.Requests.Consent.Reject.Request.ReplaceQuery(consentChallenge: consentChallenge),
+            OryContracts1.Admin.Oauth2.Auth.Requests.Consent.Reject.Request.Replace(
+                error: error,
+                errorDebug: errorDebug,
+                errorDescription: errorDescription,
+                errorHint: errorHint,
+                statusCode: statusCode
+            )
+        )
     }
 }

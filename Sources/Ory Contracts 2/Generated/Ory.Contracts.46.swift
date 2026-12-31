@@ -51,7 +51,7 @@ extension OryContracts2.SelfService.Settings.Flows.Request {
 }
 
 extension OryContracts2.SelfService.Settings.Flows.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xSessionToken: String?
         public var cookie: String?
 

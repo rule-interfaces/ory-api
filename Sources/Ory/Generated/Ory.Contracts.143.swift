@@ -1,5 +1,4 @@
 public import Ory_Contracts_3
-public import Ory_Types
 
 extension Ory.Path {
     public struct Version: Sendable {

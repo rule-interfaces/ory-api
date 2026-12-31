@@ -1,4 +1,4 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
 extension Ory.Path.Sessions {
@@ -12,7 +12,10 @@ extension Ory.Path.Sessions {
 }
 
 extension Ory.Path.Sessions.Whoami {
-    public func get(_ query: OryContracts2.Sessions.Whoami.Request.GetQuery, _ headers: OryContracts2.Sessions.Whoami.Request.GetHeaders) async throws(Ory.Failure) -> Ory.Session {
-        try await self.contract.sessions.whoami.get(query, headers)
+    public func get(tokenizeAs: String? = nil, xSessionToken: String? = nil, cookie: String? = nil) async throws(Ory.Failure) -> Ory.Session {
+        try await self.contract.sessions.whoami.get(
+            OryContracts2.Sessions.Whoami.Request.GetQuery(tokenizeAs: tokenizeAs),
+            OryContracts2.Sessions.Whoami.Request.GetHeaders(xSessionToken: xSessionToken, cookie: cookie)
+        )
     }
 }

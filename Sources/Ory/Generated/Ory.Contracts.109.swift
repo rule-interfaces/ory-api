@@ -1,5 +1,4 @@
 public import Ory_Contracts_2
-public import Ory_Types
 
 extension Ory.Path.SelfService.Methods.Saml.Init {
     public struct Item: Sendable {

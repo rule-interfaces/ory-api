@@ -48,7 +48,7 @@ extension OryContracts2.Sessions.Whoami.Request {
 }
 
 extension OryContracts2.Sessions.Whoami.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xSessionToken: String?
         public var cookie: String?
 

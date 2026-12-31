@@ -46,7 +46,7 @@ extension OryContracts2.SelfService.Login.Test.Request {
 }
 
 extension OryContracts2.SelfService.Login.Test.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var cookie: String?
 
         public init(cookie: String? = nil) {

@@ -37,7 +37,7 @@ extension `Ory.API Tests` {
             .ok,
             #"{"access_token":"ory_at_TEpSNAWpN6S3g","expires_in":3599,"id_token":"eyJ","refresh_token":"ory_rt_CQt9COfvKvlcY","scope":"openid offline_access","token_type":"bearer","c_nonce_draft_00":"ERoq","c_nonce_expires_in_draft_00":3600}"#
         )
-        let token = try await ory.oauth2.token.create(.init(), .init(grantType: "authorization_code"))
+        let token = try await ory.oauth2.token.create(grantType: "authorization_code")
 
         #expect(token.expiresIn == 3599)
         #expect(token.scope == "openid offline_access")
@@ -105,7 +105,7 @@ extension `Ory.API Tests` {
         let content = body.utf8.map(Byte.init(bitPattern:))
 
         await #expect(throws: Ory.Failure.refused(.unauthorized, code: code, reason: reason, content: content)) {
-            _ = try await ory.sessions.whoami.get(.init(), .init())
+            _ = try await ory.sessions.whoami.get()
         }
     }
 

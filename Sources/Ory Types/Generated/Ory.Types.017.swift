@@ -20,6 +20,7 @@ extension Ory {
         public var skip: Bool?
         public var subject: String?
 
+        @inline(never)
         public init(
             challenge: String,
             acr: String? = nil,

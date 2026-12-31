@@ -84,7 +84,7 @@ extension OryContracts1.Admin.Identities.Sessions {
 }
 
 extension OryContracts1.Admin.Identities.Sessions.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: String?
 
         public init(link: String? = nil) {

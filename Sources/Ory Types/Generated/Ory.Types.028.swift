@@ -31,6 +31,7 @@ extension Ory {
         public var transientPayload: JSON?
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
+        @inline(never)
         public init(
             expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,

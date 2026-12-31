@@ -15,6 +15,7 @@ extension Ory {
         public var requestedScope: [String]?
         public var sessionId: String?
 
+        @inline(never)
         public init(
             challenge: String,
             client: Ory.OAuth2Client,

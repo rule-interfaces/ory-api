@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Ory_Contracts_1
-public import Ory_Types
 
 extension Ory.Path.Admin {
     public struct Sessions: Sendable {

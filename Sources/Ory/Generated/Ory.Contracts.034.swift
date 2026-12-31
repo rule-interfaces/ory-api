@@ -1,4 +1,4 @@
-public import Ory_Contracts_1
+import Ory_Contracts_1
 public import Ory_Types
 
 extension Ory.Path.Admin.Oauth2.Auth.Requests.Device {
@@ -12,10 +12,10 @@ extension Ory.Path.Admin.Oauth2.Auth.Requests.Device {
 }
 
 extension Ory.Path.Admin.Oauth2.Auth.Requests.Device.Accept {
-    public func replace(
-        _ query: OryContracts1.Admin.Oauth2.Auth.Requests.Device.Accept.Request.ReplaceQuery,
-        _ request: OryContracts1.Admin.Oauth2.Auth.Requests.Device.Accept.Request.Replace
-    ) async throws(Ory.Failure) -> Ory.OAuth2RedirectTo {
-        try await self.contract.admin.oauth2.auth.requests.device.accept.replace(query, request)
+    public func replace(deviceChallenge: String, userCode: String? = nil) async throws(Ory.Failure) -> Ory.OAuth2RedirectTo {
+        try await self.contract.admin.oauth2.auth.requests.device.accept.replace(
+            OryContracts1.Admin.Oauth2.Auth.Requests.Device.Accept.Request.ReplaceQuery(deviceChallenge: deviceChallenge),
+            OryContracts1.Admin.Oauth2.Auth.Requests.Device.Accept.Request.Replace(userCode: userCode)
+        )
     }
 }

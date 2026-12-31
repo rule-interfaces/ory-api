@@ -123,7 +123,7 @@ extension OryContracts1.Oauth2.Auth {
 }
 
 extension OryContracts1.Oauth2.Auth.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

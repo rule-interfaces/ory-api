@@ -17,6 +17,7 @@ extension Ory {
         public var rememberFor: Int64?
         public var session: Ory.AcceptOAuth2ConsentRequestSession?
 
+        @inline(never)
         public init(
             consentRequest: Ory.OAuth2ConsentRequest? = nil,
             consentRequestId: String? = nil,

@@ -1,4 +1,4 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
 extension Ory.Path.RelationTuples.Check {
@@ -37,9 +37,16 @@ extension Ory.Path.RelationTuples.Check.Openapi {
     }
 
     public func create(
-        _ query: OryContracts2.RelationTuples.Check.Openapi.Request.CreateQuery,
-        _ request: OryContracts2.RelationTuples.Check.Openapi.Request.Create
+        maxDepth: Int64? = nil,
+        namespace: String? = nil,
+        object: String? = nil,
+        relation: String? = nil,
+        subjectId: String? = nil,
+        subjectSet: Ory.SubjectSet? = nil
     ) async throws(Ory.Failure) -> Ory.CheckPermissionResult {
-        try await self.contract.relationTuples.check.openapi.create(query, request)
+        try await self.contract.relationTuples.check.openapi.create(
+            OryContracts2.RelationTuples.Check.Openapi.Request.CreateQuery(maxDepth: maxDepth),
+            OryContracts2.RelationTuples.Check.Openapi.Request.Create(namespace: namespace, object: object, relation: relation, subjectId: subjectId, subjectSet: subjectSet)
+        )
     }
 }

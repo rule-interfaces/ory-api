@@ -36,7 +36,7 @@
         func `a project's client sends a whole request with the API key`() async throws {
             let network = Network()
             let client = try Ory.client(at: Ory.origin(of: "playground"), key: "ory_pat_test", over: network.client(answering: #"{"allowed":true}"#))
-            _ = try await Ory.Path(Ory.API(over: client)).relationTuples.check.openapi.create(.init(), .init(namespace: "files", object: "readme", relation: "view", subjectId: "alice"))
+            _ = try await Ory.Path(Ory.API(over: client)).relationTuples.check.openapi.create(namespace: "files", object: "readme", relation: "view", subjectId: "alice")
             let request = try #require(network.requests.first)
 
             #expect(request.method == .post)

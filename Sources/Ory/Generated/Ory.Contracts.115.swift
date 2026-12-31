@@ -1,4 +1,4 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
 extension Ory.Path.SelfService.Recovery {
@@ -12,10 +12,10 @@ extension Ory.Path.SelfService.Recovery {
 }
 
 extension Ory.Path.SelfService.Recovery.Flows {
-    public func get(
-        _ query: OryContracts2.SelfService.Recovery.Flows.Request.GetQuery,
-        _ headers: OryContracts2.SelfService.Recovery.Flows.Request.GetHeaders
-    ) async throws(Ory.Failure) -> Ory.RecoveryFlow {
-        try await self.contract.selfService.recovery.flows.get(query, headers)
+    public func get(id: String, cookie: String? = nil) async throws(Ory.Failure) -> Ory.RecoveryFlow {
+        try await self.contract.selfService.recovery.flows.get(
+            OryContracts2.SelfService.Recovery.Flows.Request.GetQuery(id: id),
+            OryContracts2.SelfService.Recovery.Flows.Request.GetHeaders(cookie: cookie)
+        )
     }
 }

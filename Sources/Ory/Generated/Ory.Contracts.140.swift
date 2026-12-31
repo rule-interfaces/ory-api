@@ -1,6 +1,5 @@
 public import JSON
 public import Ory_Contracts_2
-public import Ory_Types
 
 extension Ory.Path.V2alpha1 {
     public struct ApiKeys: Sendable {

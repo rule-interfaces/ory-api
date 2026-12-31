@@ -75,7 +75,7 @@ extension OryContracts1.Admin.Courier.Messages {
 }
 
 extension OryContracts1.Admin.Courier.Messages.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: String?
 
         public init(link: String? = nil) {

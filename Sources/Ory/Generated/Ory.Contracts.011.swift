@@ -1,5 +1,4 @@
 public import Ory_Contracts_1
-public import Ory_Types
 
 extension Ory.Path.Admin.Clients {
     public struct Item: Sendable {

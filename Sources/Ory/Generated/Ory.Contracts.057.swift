@@ -3,7 +3,6 @@ public import HTTP
 public import HTTP_Router_Reply
 public import IETF_RFC_3339
 public import Ory_Contracts_1
-public import Ory_Types
 
 extension Ory.Path.Admin.Trust.Grants.JwtBearer {
     public struct Issuers: Sendable {

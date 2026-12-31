@@ -37,7 +37,7 @@ extension OryContracts1.Oauth2.Token {
 }
 
 extension OryContracts1.Oauth2.Token.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var dpoP: String?
 
         public init(dpoP: String? = nil) {

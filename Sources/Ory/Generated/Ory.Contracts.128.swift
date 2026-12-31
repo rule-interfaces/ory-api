@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Ory_Contracts_2
-public import Ory_Types
 
 extension Ory.Path {
     public struct Sessions: Sendable {
@@ -14,8 +13,18 @@ extension Ory.Path {
 }
 
 extension Ory.Path.Sessions {
-    public func list(_ query: OryContracts2.Sessions.Request.ListQuery, _ headers: OryContracts2.Sessions.Request.ListHeaders) async throws(Ory.Failure) -> [Ory.Session] {
-        try await self.contract.sessions.list(query, headers).body
+    public func list(
+        perPage: Int64? = nil,
+        page: Int64? = nil,
+        pageSize: Int64? = nil,
+        pageToken: String? = nil,
+        xSessionToken: String? = nil,
+        cookie: String? = nil
+    ) async throws(Ory.Failure) -> [Ory.Session] {
+        try await self.contract.sessions.list(
+            OryContracts2.Sessions.Request.ListQuery(perPage: perPage, page: page, pageSize: pageSize, pageToken: pageToken),
+            OryContracts2.Sessions.Request.ListHeaders(xSessionToken: xSessionToken, cookie: cookie)
+        ).body
     }
 
     public func delete(xSessionToken: String? = nil, cookie: String? = nil) async throws(Ory.Failure) -> Ory.DeleteMySessionsCount {
@@ -23,9 +32,16 @@ extension Ory.Path.Sessions {
     }
 
     public func listReply(
-        _ query: OryContracts2.Sessions.Request.ListQuery,
-        _ headers: OryContracts2.Sessions.Request.ListHeaders
+        perPage: Int64? = nil,
+        page: Int64? = nil,
+        pageSize: Int64? = nil,
+        pageToken: String? = nil,
+        xSessionToken: String? = nil,
+        cookie: String? = nil
     ) async throws(Ory.Failure) -> HTTP.Reply.Message<OryContracts2.Sessions.Reply.ListHeaders, [Ory.Session]> {
-        try await self.contract.sessions.list(query, headers)
+        try await self.contract.sessions.list(
+            OryContracts2.Sessions.Request.ListQuery(perPage: perPage, page: page, pageSize: pageSize, pageToken: pageToken),
+            OryContracts2.Sessions.Request.ListHeaders(xSessionToken: xSessionToken, cookie: cookie)
+        )
     }
 }

@@ -26,6 +26,7 @@ extension Ory {
         public var sessionTokenExchangeCode: String?
         public var transientPayload: JSON?
 
+        @inline(never)
         public init(
             expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,

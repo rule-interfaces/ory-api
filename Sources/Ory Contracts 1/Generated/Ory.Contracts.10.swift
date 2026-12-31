@@ -176,6 +176,7 @@ extension OryContracts1.Admin.Clients.Request {
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var userinfoSignedResponseAlg: String?
 
+        @inline(never)
         public init(
             accessTokenStrategy: String? = nil,
             allowedCorsOrigins: [String]? = nil,
@@ -361,6 +362,7 @@ extension OryContracts1.Admin.Clients.Request {
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var userinfoSignedResponseAlg: String?
 
+        @inline(never)
         public init(
             accessTokenStrategy: String? = nil,
             allowedCorsOrigins: [String]? = nil,
@@ -496,7 +498,7 @@ extension OryContracts1.Admin.Clients {
 }
 
 extension OryContracts1.Admin.Clients.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: String?
 
         public init(link: String? = nil) {

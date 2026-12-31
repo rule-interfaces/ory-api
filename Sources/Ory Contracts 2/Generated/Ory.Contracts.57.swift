@@ -65,7 +65,7 @@ extension OryContracts2.V2alpha1.Admin.ApiKeys {
 }
 
 extension OryContracts2.V2alpha1.Admin.ApiKeys.Request {
-    public struct BatchVerifyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct BatchVerifyHeaders: Hashable, HTTP.Header.Record {
         public var cacheControl: String?
         public var pragma: String?
 
@@ -116,7 +116,7 @@ extension OryContracts2.V2alpha1.Admin.ApiKeys.Request {
 }
 
 extension OryContracts2.V2alpha1.Admin.ApiKeys.Request {
-    public struct VerifyHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct VerifyHeaders: Hashable, HTTP.Header.Record {
         public var cacheControl: String?
         public var pragma: String?
 

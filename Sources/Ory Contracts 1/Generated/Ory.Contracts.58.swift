@@ -120,6 +120,7 @@ extension OryContracts1.Oauth2.Register.Request {
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var userinfoSignedResponseAlg: String?
 
+        @inline(never)
         public init(
             accessTokenStrategy: String? = nil,
             allowedCorsOrigins: [String]? = nil,
@@ -283,6 +284,7 @@ extension OryContracts1.Oauth2.Register.Request {
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var userinfoSignedResponseAlg: String?
 
+        @inline(never)
         public init(
             accessTokenStrategy: String? = nil,
             allowedCorsOrigins: [String]? = nil,

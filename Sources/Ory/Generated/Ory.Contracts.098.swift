@@ -1,4 +1,4 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
 extension Ory.Path.SelfService {
@@ -12,7 +12,10 @@ extension Ory.Path.SelfService {
 }
 
 extension Ory.Path.SelfService.Logout {
-    public func get(_ query: OryContracts2.SelfService.Logout.Request.GetQuery, _ headers: OryContracts2.SelfService.Logout.Request.GetHeaders) async throws(Ory.Failure) {
-        try await self.contract.selfService.logout.get(query, headers)
+    public func get(token: String? = nil, returnTo: String? = nil, cookie: String? = nil) async throws(Ory.Failure) {
+        try await self.contract.selfService.logout.get(
+            OryContracts2.SelfService.Logout.Request.GetQuery(token: token, returnTo: returnTo),
+            OryContracts2.SelfService.Logout.Request.GetHeaders(cookie: cookie)
+        )
     }
 }

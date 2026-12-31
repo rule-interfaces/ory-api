@@ -68,7 +68,7 @@ extension OryContracts2.SelfService.Login.Api.Request {
 }
 
 extension OryContracts2.SelfService.Login.Api.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xSessionToken: String?
 
         public init(xSessionToken: String? = nil) {

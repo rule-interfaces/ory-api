@@ -87,7 +87,7 @@ extension OryContracts2.Sessions.Request {
 }
 
 extension OryContracts2.Sessions.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xSessionToken: String?
         public var cookie: String?
 
@@ -99,7 +99,7 @@ extension OryContracts2.Sessions.Request {
 }
 
 extension OryContracts2.Sessions.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xSessionToken: String?
         public var cookie: String?
 
@@ -111,7 +111,7 @@ extension OryContracts2.Sessions.Request {
 }
 
 extension OryContracts2.Sessions.Request {
-    public struct DeleteIdHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteIdHeaders: Hashable, HTTP.Header.Record {
         public var xSessionToken: String?
         public var cookie: String?
 
@@ -127,7 +127,7 @@ extension OryContracts2.Sessions {
 }
 
 extension OryContracts2.Sessions.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var link: String?
 
         public init(link: String? = nil) {

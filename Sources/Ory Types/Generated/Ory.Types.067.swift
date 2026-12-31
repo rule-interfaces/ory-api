@@ -9,6 +9,7 @@ extension Ory {
         public var session: Ory.Session?
         public var sessionToken: String?
 
+        @inline(never)
         public init(continueWith: [Ory.ContinueWith]? = nil, identity: Ory.Identity? = nil, session: Ory.Session? = nil, sessionToken: String? = nil) {
             self.continueWith = continueWith
             self.identity = identity

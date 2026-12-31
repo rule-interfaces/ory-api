@@ -1,4 +1,4 @@
-public import Ory_Contracts_2
+import Ory_Contracts_2
 public import Ory_Types
 
 extension Ory.Path.SelfService.Login {
@@ -12,7 +12,10 @@ extension Ory.Path.SelfService.Login {
 }
 
 extension Ory.Path.SelfService.Login.Test {
-    public func delete(_ query: OryContracts2.SelfService.Login.Test.Request.DeleteQuery, _ headers: OryContracts2.SelfService.Login.Test.Request.DeleteHeaders) async throws(Ory.Failure) {
-        try await self.contract.selfService.login.test.delete(query, headers)
+    public func delete(id: String, cookie: String? = nil) async throws(Ory.Failure) {
+        try await self.contract.selfService.login.test.delete(
+            OryContracts2.SelfService.Login.Test.Request.DeleteQuery(id: id),
+            OryContracts2.SelfService.Login.Test.Request.DeleteHeaders(cookie: cookie)
+        )
     }
 }

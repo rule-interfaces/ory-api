@@ -36,7 +36,7 @@ extension OryContracts2.Userinfo {
 }
 
 extension OryContracts2.Userinfo.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var dpoP: String?
 
         public init(dpoP: String? = nil) {

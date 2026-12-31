@@ -64,7 +64,7 @@ extension OryContracts1.Oauth2.Device.Verify {
 }
 
 extension OryContracts1.Oauth2.Device.Verify.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

@@ -1,6 +1,5 @@
 public import JSON
 public import Ory_Contracts_1
-public import Ory_Types
 
 extension Ory.Path.Admin.Identities {
     public struct Item: Sendable {

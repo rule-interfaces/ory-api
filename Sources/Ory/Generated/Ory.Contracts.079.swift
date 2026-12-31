@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Ory_Contracts_2
-public import Ory_Types
 
 extension Ory.Path {
     public struct Projects: Sendable {

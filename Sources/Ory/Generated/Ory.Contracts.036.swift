@@ -1,4 +1,5 @@
-public import Ory_Contracts_1
+public import JSON
+import Ory_Contracts_1
 public import Ory_Types
 
 extension Ory.Path.Admin.Oauth2.Auth.Requests.Login {
@@ -13,9 +14,30 @@ extension Ory.Path.Admin.Oauth2.Auth.Requests.Login {
 
 extension Ory.Path.Admin.Oauth2.Auth.Requests.Login.Accept {
     public func replace(
-        _ query: OryContracts1.Admin.Oauth2.Auth.Requests.Login.Accept.Request.ReplaceQuery,
-        _ request: OryContracts1.Admin.Oauth2.Auth.Requests.Login.Accept.Request.Replace
+        loginChallenge: String,
+        subject: String,
+        acr: String? = nil,
+        amr: [String]? = nil,
+        context: JSON? = nil,
+        extendSessionLifespan: Bool? = nil,
+        forceSubjectIdentifier: String? = nil,
+        identityProviderSessionId: String? = nil,
+        remember: Bool? = nil,
+        rememberFor: Int64? = nil
     ) async throws(Ory.Failure) -> Ory.OAuth2RedirectTo {
-        try await self.contract.admin.oauth2.auth.requests.login.accept.replace(query, request)
+        try await self.contract.admin.oauth2.auth.requests.login.accept.replace(
+            OryContracts1.Admin.Oauth2.Auth.Requests.Login.Accept.Request.ReplaceQuery(loginChallenge: loginChallenge),
+            OryContracts1.Admin.Oauth2.Auth.Requests.Login.Accept.Request.Replace(
+                subject: subject,
+                acr: acr,
+                amr: amr,
+                context: context,
+                extendSessionLifespan: extendSessionLifespan,
+                forceSubjectIdentifier: forceSubjectIdentifier,
+                identityProviderSessionId: identityProviderSessionId,
+                remember: remember,
+                rememberFor: rememberFor
+            )
+        )
     }
 }

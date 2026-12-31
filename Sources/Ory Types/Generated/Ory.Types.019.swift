@@ -16,6 +16,7 @@ extension Ory {
         public var sid: String?
         public var subject: String?
 
+        @inline(never)
         public init(
             challenge: String? = nil,
             client: Ory.OAuth2Client? = nil,

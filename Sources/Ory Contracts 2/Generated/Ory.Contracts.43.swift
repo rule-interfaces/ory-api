@@ -56,7 +56,7 @@ extension OryContracts2.SelfService.Registration.Request {
 }
 
 extension OryContracts2.SelfService.Registration.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var cookie: String?
 
         public init(cookie: String? = nil) {

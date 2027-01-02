@@ -13,6 +13,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Ory HTTP Client", package: "ory-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Ory Test Support", package: "ory-api")`
 
+## Start
+
+Calls under `/projects` and `/workspaces` go to Ory's console, `https://api.console.ory.com`, with a workspace API key: make that client with `Ory.client(at: Ory.console(), key: Ory.Workspace.Key(...), over:)`. Every other call goes to the project, `Ory.client(at: Ory.origin(of: "slug"), key:over:)`. `swift run --traits Generator "Ory Generator" generate --description Tests/Fixtures/openapi.json` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Ory` (library)
@@ -799,5 +803,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Notice
 
 `Tests/Fixtures/openapi.json` is Ory's own description of the APIs of Ory Network, copied unchanged each week from [ory/sdk](https://github.com/ory/sdk/tree/master/spec/client), the version its file `latest` names. It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Ory, which neither makes nor endorses it.
-
-Calls under `/projects` and `/workspaces` go to Ory's console, `https://api.console.ory.com`, with a workspace API key: make that client with `Ory.client(at: Ory.console(), key: Ory.Workspace.Key(...), over:)`. Every other call goes to the project, `Ory.client(at: Ory.origin(of: "slug"), key:over:)`. `swift run --traits Generator "Ory Generator" generate --description Tests/Fixtures/openapi.json` writes the code again, and `coverage` in the place of `generate` lists what is missing.
